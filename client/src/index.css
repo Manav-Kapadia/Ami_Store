@@ -1,0 +1,146 @@
+:root {
+  /* Coastal Elegance Palette - Professional Depth */
+  --bg-deep: #F4F5F7; /* Morning Frost (Off-white Grey) */
+  --bg-surface: #FFFFFF; /* Pure White Surface */
+  --bg-secondary: #F1F5F9;
+  --bg-glacier: #DDECF9; /* Glacier Blue (Subtle Tint) */
+  
+  /* Oceanic Blue & Slate Accents */
+  --primary: #0369A1; /* Deep Oceanic Blue */
+  --secondary: #0EA5E9; /* Sky Blue */
+  --accent-light: #E0F2FE;
+  --slate-600: #64748B;
+  --slate-800: #1E293B;
+  
+  /* Black Accents (Primary Buttons) */
+  --black-main: #0F172A; /* Slate 900 */
+  --black-pure: #000000;
+  
+  /* Text & Contrast */
+  --text-main: #0F172A;
+  --text-muted: #64748B;
+  --text-white: #FFFFFF;
+  
+  /* System Colors */
+  --error: #EF4444;
+  --success: #10B981;
+  
+  /* Layered Glassmorphism (Tinted) */
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(203, 213, 225, 0.5); /* Slate-ish border */
+  --glass-blur: blur(16px);
+  --glass-shadow: 0 8px 32px -4px rgba(15, 23, 42, 0.08);
+  
+  /* Layout Tokens */
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+body {
+  font-family: 'Outfit', 'Inter', sans-serif;
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scroll Design (Slate) */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 10px;
+  border: 3px solid var(--bg-deep);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Glass Panel Utility */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--glass-shadow);
+}
+
+/* Button System (Black) */
+.btn-premium {
+  padding: 0.9rem 2rem;
+  border-radius: 12px;
+  font-weight: 700;
+  font-family: 'Outfit', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: var(--transition);
+  border: 1px solid transparent;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+}
+
+.btn-primary {
+  background: var(--black-main);
+  color: var(--text-white);
+  border: 1px solid var(--black-main);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  background: var(--black-pure);
+  box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.2);
+}
+
+.btn-secondary {
+  background: white;
+  color: var(--text-main);
+  border: 1px solid var(--glass-border);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-secondary);
+  border-color: var(--secondary);
+}
+
+/* Typography Utility */
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1rem;
+  }
+}
