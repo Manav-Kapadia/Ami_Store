@@ -6,8 +6,8 @@ const twilio = require('twilio');
 
 // Initialize Razorpay
 const razorpay = new Razorpay({
-  key_id: process.env.RAZORPAY_KEY_ID || 'mock_key_id',
-  key_secret: process.env.RAZORPAY_KEY_SECRET || 'mock_key_secret',
+  key_id: process.env.RAZORPAY_KEY_ID,
+  key_secret: process.env.RAZORPAY_KEY_SECRET,
 });
 
 // @desc    Create a Razorpay order
@@ -27,16 +27,7 @@ exports.createOrder = async (req, res) => {
       receipt: `receipt_order_${Date.now()}`
     };
 
-    // Note: If you don't have valid Razorpay keys, this will fail in real test
-    // To mock it, we can check if keys are mock keys and return a mock order
-    if (process.env.RAZORPAY_KEY_ID === 'mock_razorpay_key_id') {
-      return res.json({
-        id: `mock_order_${Date.now()}`,
-        amount: options.amount,
-        currency: "INR",
-        product
-      });
-    }
+    // Note: If you don't have valid Razorpay keys, this will fail
 
     const order = await razorpay.orders.create(options);
     res.json({...order, product});
@@ -80,12 +71,6 @@ exports.verifyPayment = async (req, res) => {
       }
     };
 
-    if (process.env.RAZORPAY_KEY_ID === 'mock_razorpay_key_id') {
-      // Mock logic for success
-      await Product.findByIdAndUpdate(productId, { status: 'Sold' });
-      await sendSMS(productId);
-      return res.json({ success: true, message: 'Mock payment verified successfully' });
-    }
 
     const sign = razorpay_order_id + "|" + razorpay_payment_id;
     const expectedSign = crypto
